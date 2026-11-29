@@ -927,7 +927,6 @@ jobs:
               public let targetPassScore: Int
               public let sRankScore: Int
           
-              // Optical & Atmosphere parameters (calibrated from Phase 0 Reference Sheet C)
               public let sunDirection: SIMD3<Float>
               public let sunColor: SIMD3<Float>
               public let fogColor: SIMD3<Float>
@@ -942,16 +941,13 @@ jobs:
               public let currentVector: SIMD3<Float>
               public let exposure: Float
           
-              // Hydrothermal point lights (warm orange glow on rocks & fish scales in Biome 4)
               public let ventLights: [HydrothermalLight]
-          
-              // Species population counts (sums to ~128 active creatures per biome)
               public let speciesCounts: [SpeciesID: Int]
           }
           
           public enum BiomeCatalog {
               public static let all: [BiomeDefinition] = [
-                  // 0: Shallow Coral Bay
+                  // 0: Shallow Coral Bay (Deep natural ocean turquoise-blue depth, golden-white sunlit caustics & warm sand)
                   BiomeDefinition(
                       id: .shallowCoralBay,
                       chineseName: "浅海珊瑚湾",
@@ -960,19 +956,19 @@ jobs:
                       description: "清澈阳光穿透水面投射金白焦散光网，沙丁鱼群在多彩珊瑚与荧光海葵间穿梭，绿海龟与苏眉鱼悠然巡游。",
                       targetPassScore: 160,
                       sRankScore: 340,
-                      sunDirection: simd_normalize(SIMD3<Float>(0.28, 0.92, -0.26)),
-                      sunColor: SIMD3<Float>(1.35, 1.24, 0.96),
-                      fogColor: SIMD3<Float>(0.06, 0.36, 0.44),
-                      fogDensity: 0.024,
-                      absorptionRGB: SIMD3<Float>(0.095, 0.032, 0.022),
-                      causticTint: SIMD3<Float>(1.00, 0.96, 0.76),
-                      causticIntensity: 1.15,
-                      godRayIntensity: 0.85,
-                      ambientTop: SIMD3<Float>(0.24, 0.62, 0.68),
-                      ambientBottom: SIMD3<Float>(0.18, 0.24, 0.22),
-                      seabedTint: SIMD3<Float>(0.84, 0.78, 0.62),
+                      sunDirection: simd_normalize(SIMD3<Float>(0.26, 0.93, -0.25)),
+                      sunColor: SIMD3<Float>(1.65, 1.48, 1.15),
+                      fogColor: SIMD3<Float>(0.018, 0.165, 0.255),
+                      fogDensity: 0.029,
+                      absorptionRGB: SIMD3<Float>(0.115, 0.036, 0.022),
+                      causticTint: SIMD3<Float>(1.00, 0.95, 0.78),
+                      causticIntensity: 1.35,
+                      godRayIntensity: 1.15,
+                      ambientTop: SIMD3<Float>(0.10, 0.34, 0.44),
+                      ambientBottom: SIMD3<Float>(0.07, 0.11, 0.12),
+                      seabedTint: SIMD3<Float>(0.82, 0.74, 0.56),
                       currentVector: SIMD3<Float>(0.45, 0.0, 0.15),
-                      exposure: 1.12,
+                      exposure: 1.06,
                       ventLights: [],
                       speciesCounts: [
                           .sardine: 44, .mackerel: 22, .redSeabream: 14, .yellowtail: 8,
@@ -987,23 +983,23 @@ jobs:
                       id: .kelpReefSlope,
                       chineseName: "巨藻碧蓝礁坡",
                       englishName: "Giant Kelp Azure Reef Slope",
-                      subtitle: "阶梯礁崖 · 10米巨藻森林与紫色海扇",
+                      subtitle: "阶梯礁崖 · 12米巨藻森林与紫色海扇",
                       description: "十米高的金褐巨藻随碧蓝洋流摇曳，黄尾鰤与红岩刺龙虾栖息于阶梯岩壁间，路氏双髻鲨在断崖边缘巡弋。",
                       targetPassScore: 200,
                       sRankScore: 400,
-                      sunDirection: simd_normalize(SIMD3<Float>(-0.22, 0.88, -0.42)),
-                      sunColor: SIMD3<Float>(0.96, 1.18, 1.32),
-                      fogColor: SIMD3<Float>(0.03, 0.22, 0.42),
-                      fogDensity: 0.031,
-                      absorptionRGB: SIMD3<Float>(0.135, 0.048, 0.020),
-                      causticTint: SIMD3<Float>(0.62, 0.92, 1.00),
-                      causticIntensity: 0.85,
-                      godRayIntensity: 0.72,
-                      ambientTop: SIMD3<Float>(0.12, 0.44, 0.68),
-                      ambientBottom: SIMD3<Float>(0.06, 0.14, 0.24),
-                      seabedTint: SIMD3<Float>(0.42, 0.46, 0.50),
+                      sunDirection: simd_normalize(SIMD3<Float>(-0.22, 0.89, -0.40)),
+                      sunColor: SIMD3<Float>(1.15, 1.38, 1.52),
+                      fogColor: SIMD3<Float>(0.012, 0.105, 0.245),
+                      fogDensity: 0.034,
+                      absorptionRGB: SIMD3<Float>(0.145, 0.052, 0.022),
+                      causticTint: SIMD3<Float>(0.68, 0.94, 1.00),
+                      causticIntensity: 0.95,
+                      godRayIntensity: 0.95,
+                      ambientTop: SIMD3<Float>(0.06, 0.24, 0.42),
+                      ambientBottom: SIMD3<Float>(0.03, 0.08, 0.14),
+                      seabedTint: SIMD3<Float>(0.36, 0.40, 0.44),
                       currentVector: SIMD3<Float>(0.85, 0.0, -0.25),
-                      exposure: 1.08,
+                      exposure: 1.05,
                       ventLights: [],
                       speciesCounts: [
                           .sardine: 36, .mackerel: 24, .redSeabream: 10, .yellowtail: 14,
@@ -1022,19 +1018,19 @@ jobs:
                       description: "覆满珊瑚的倾斜锈蚀沉船聚集了高密度金枪鱼与鬼头刀鱼汛，高速洋流卷起成串逃逸气泡与大白鲨身影。",
                       targetPassScore: 240,
                       sRankScore: 460,
-                      sunDirection: simd_normalize(SIMD3<Float>(0.36, 0.84, -0.40)),
-                      sunColor: SIMD3<Float>(0.85, 1.16, 1.24),
-                      fogColor: SIMD3<Float>(0.02, 0.18, 0.30),
-                      fogDensity: 0.036,
-                      absorptionRGB: SIMD3<Float>(0.155, 0.056, 0.026),
-                      causticTint: SIMD3<Float>(0.54, 0.88, 0.96),
-                      causticIntensity: 0.65,
-                      godRayIntensity: 0.78,
-                      ambientTop: SIMD3<Float>(0.10, 0.36, 0.52),
-                      ambientBottom: SIMD3<Float>(0.05, 0.12, 0.18),
-                      seabedTint: SIMD3<Float>(0.48, 0.46, 0.40),
+                      sunDirection: simd_normalize(SIMD3<Float>(0.36, 0.85, -0.38)),
+                      sunColor: SIMD3<Float>(1.02, 1.32, 1.42),
+                      fogColor: SIMD3<Float>(0.010, 0.088, 0.165),
+                      fogDensity: 0.038,
+                      absorptionRGB: SIMD3<Float>(0.165, 0.060, 0.028),
+                      causticTint: SIMD3<Float>(0.58, 0.90, 0.96),
+                      causticIntensity: 0.72,
+                      godRayIntensity: 1.02,
+                      ambientTop: SIMD3<Float>(0.05, 0.20, 0.30),
+                      ambientBottom: SIMD3<Float>(0.025, 0.06, 0.10),
+                      seabedTint: SIMD3<Float>(0.42, 0.40, 0.35),
                       currentVector: SIMD3<Float>(1.65, 0.05, 0.45),
-                      exposure: 1.06,
+                      exposure: 1.05,
                       ventLights: [],
                       speciesCounts: [
                           .sardine: 38, .mackerel: 22, .redSeabream: 8, .yellowtail: 12,
@@ -1054,34 +1050,34 @@ jobs:
                       targetPassScore: 260,
                       sRankScore: 500,
                       sunDirection: simd_normalize(SIMD3<Float>(0.10, 0.96, -0.25)),
-                      sunColor: SIMD3<Float>(0.38, 0.64, 1.05),
-                      fogColor: SIMD3<Float>(0.012, 0.055, 0.145),
-                      fogDensity: 0.040,
-                      absorptionRGB: SIMD3<Float>(0.210, 0.088, 0.032),
-                      causticTint: SIMD3<Float>(0.32, 0.66, 1.00),
-                      causticIntensity: 0.34,
-                      godRayIntensity: 0.42,
-                      ambientTop: SIMD3<Float>(0.05, 0.16, 0.34),
-                      ambientBottom: SIMD3<Float>(0.06, 0.04, 0.05),
-                      seabedTint: SIMD3<Float>(0.16, 0.18, 0.22),
+                      sunColor: SIMD3<Float>(0.42, 0.72, 1.18),
+                      fogColor: SIMD3<Float>(0.006, 0.028, 0.088),
+                      fogDensity: 0.042,
+                      absorptionRGB: SIMD3<Float>(0.220, 0.095, 0.035),
+                      causticTint: SIMD3<Float>(0.34, 0.68, 1.00),
+                      causticIntensity: 0.36,
+                      godRayIntensity: 0.52,
+                      ambientTop: SIMD3<Float>(0.03, 0.09, 0.22),
+                      ambientBottom: SIMD3<Float>(0.04, 0.025, 0.03),
+                      seabedTint: SIMD3<Float>(0.14, 0.16, 0.20),
                       currentVector: SIMD3<Float>(0.55, 0.22, -0.20),
-                      exposure: 1.18,
+                      exposure: 1.15,
                       ventLights: [
                           HydrothermalLight(
-                              positionRadius: SIMD4<Float>(-7.5, -4.2, -13.5, 16.0),
-                              colorIntensity: SIMD4<Float>(1.0, 0.42, 0.10, 4.8)
+                              positionRadius: SIMD4<Float>(-7.5, -4.2, -13.5, 17.0),
+                              colorIntensity: SIMD4<Float>(1.0, 0.42, 0.10, 5.4)
                           ),
                           HydrothermalLight(
-                              positionRadius: SIMD4<Float>(6.8, -4.6, -15.0, 15.0),
-                              colorIntensity: SIMD4<Float>(1.0, 0.36, 0.08, 4.4)
+                              positionRadius: SIMD4<Float>(6.8, -4.6, -15.0, 16.0),
+                              colorIntensity: SIMD4<Float>(1.0, 0.36, 0.08, 4.8)
                           ),
                           HydrothermalLight(
-                              positionRadius: SIMD4<Float>(-1.2, -5.0, -21.0, 18.0),
-                              colorIntensity: SIMD4<Float>(1.0, 0.46, 0.14, 5.2)
+                              positionRadius: SIMD4<Float>(-1.2, -5.0, -21.0, 19.0),
+                              colorIntensity: SIMD4<Float>(1.0, 0.46, 0.14, 5.6)
                           ),
                           HydrothermalLight(
-                              positionRadius: SIMD4<Float>(11.0, -4.4, -9.5, 13.0),
-                              colorIntensity: SIMD4<Float>(0.98, 0.38, 0.10, 3.8)
+                              positionRadius: SIMD4<Float>(11.0, -4.4, -9.5, 14.0),
+                              colorIntensity: SIMD4<Float>(0.98, 0.38, 0.10, 4.2)
                           )
                       ],
                       speciesCounts: [
@@ -1626,9 +1622,11 @@ jobs:
                           let tip = samplePoly(tipPoints, u)
                           let st = ReefMath.mix(spineTStart, spineTEnd, u)
           
+                          let organicOutline: Float = powf(sinf(u * Float.pi), 0.38)
                           for j in 0...spanSteps {
                               let v = Float(j) / Float(spanSteps)
-                              let p = root + (tip - root) * v
+                              let curvedV: Float = v * (0.35 + 0.65 * organicOutline)
+                              let p = root + (tip - root) * curvedV
                               let chordProfile = sinf(u * Float.pi) * 0.65 + 0.35
                               let rayRib: Float = 1.0 + 0.22 * sinf(u * Float.pi * 2.0 * rayCount) * v
                               let airfoil = (1.0 - v * v * 0.92) * thickness * 0.5 * chordProfile * rayRib
@@ -2893,13 +2891,15 @@ jobs:
                       b.addVolumetricFin(
                           rootPoints: [
                               SIMD3(side * 0.24, -0.01, 0.26),
-                              SIMD3(side * 0.28, -0.02, 0.17),
-                              SIMD3(side * 0.27, -0.02, 0.09)
+                              SIMD3(side * 0.28, -0.02, 0.19),
+                              SIMD3(side * 0.28, -0.02, 0.12),
+                              SIMD3(side * 0.25, -0.02, 0.06)
                           ],
                           tipPoints: [
-                              SIMD3(side * 0.80, -0.04, 0.02),
-                              SIMD3(side * 0.86, -0.05, -0.10),
-                              SIMD3(side * 0.64, -0.04, -0.18)
+                              SIMD3(side * 0.56, -0.02, 0.18),
+                              SIMD3(side * 0.78, -0.04, 0.01),
+                              SIMD3(side * 0.74, -0.05, -0.14),
+                              SIMD3(side * 0.48, -0.03, -0.16)
                           ],
                           thickness: 0.028, normalAxis: SIMD3(0, 1, 0),
                           spineTStart: 0.20, spineTEnd: 0.40, finMask: 1.0, wingSpanSign: side, limbGroup: 2.0, rayCount: 6.0
@@ -2916,12 +2916,12 @@ jobs:
               }
           
               private static func buildChamberedNautilus(device: MTLDevice) -> GPUMesh {
+          DEEPREEF_EOF_13_0
+          cat << 'DEEPREEF_EOF_13_1' >> Sources/Geometry/ProtectedMeshes.swift
                   let b = MeshBuilder()
           
                   let turns: Float = 2.20
                   let steps = 72
-          DEEPREEF_EOF_13_0
-          cat << 'DEEPREEF_EOF_13_1' >> Sources/Geometry/ProtectedMeshes.swift
                   let radialSegs = 22
                   let r0: Float = 0.025
                   let growthK: Float = 0.175
@@ -3402,7 +3402,7 @@ jobs:
           import Metal
           import simd
           
-          /// High-resolution procedural PBR texture library (Normal + Micro-Cavity / Roughness / Iridescence maps).
+          /// Organic multi-octave FBM & micro-scale procedural PBR texture library (eliminates artificial sine banding).
           public final class ProceduralTextureLibrary {
               public let fishScaleNormal: MTLTexture
               public let carapaceNormal: MTLTexture
@@ -3416,6 +3416,46 @@ jobs:
                   self.sandRippleNormal = Self.makeSandRippleNormal(device: device, size: 512)
                   self.rockFractureNormal = Self.makeRockFractureNormal(device: device, size: 256)
                   self.carbonWeaveAlbedo = Self.makeCarbonWeave(device: device, size: 128)
+              }
+          
+              // Tileable 2D value noise & fractal Brownian motion (zero artificial periodic zebra stripes!)
+              private static func hash2(_ ix: Int, _ iy: Int, _ period: Int) -> Float {
+                  let wx = ((ix % period) + period) % period
+                  let wy = ((iy % period) + period) % period
+                  var n = UInt32(wx) &* 374761393 &+ UInt32(wy) &* 668265263
+                  n = (n ^ (n >> 13)) &* 1274126177
+                  n = n ^ (n >> 16)
+                  return Float(n & 0x00FFFFFF) / Float(0x01000000)
+              }
+          
+              private static func tileableNoise(_ u: Float, _ v: Float, period: Int) -> Float {
+                  let fx: Float = u * Float(period)
+                  let fy: Float = v * Float(period)
+                  let ix = Int(floorf(fx))
+                  let iy = Int(floorf(fy))
+                  let tx: Float = fx - Float(ix)
+                  let ty: Float = fy - Float(iy)
+                  let sx: Float = tx * tx * (3.0 - 2.0 * tx)
+                  let sy: Float = ty * ty * (3.0 - 2.0 * ty)
+                  let a = hash2(ix, iy, period)
+                  let b = hash2(ix + 1, iy, period)
+                  let c = hash2(ix, iy + 1, period)
+                  let d = hash2(ix + 1, iy + 1, period)
+                  return ReefMath.mix(ReefMath.mix(a, b, sx), ReefMath.mix(c, d, sx), sy)
+              }
+          
+              private static func fbm(_ u: Float, _ v: Float, basePeriod: Int, octaves: Int) -> Float {
+                  var sum: Float = 0.0
+                  var amp: Float = 0.5
+                  var p = basePeriod
+                  var norm: Float = 0.0
+                  for _ in 0..<octaves {
+                      sum += tileableNoise(u, v, period: p) * amp
+                      norm += amp
+                      amp *= 0.5
+                      p *= 2
+                  }
+                  return sum / max(norm, 0.001)
               }
           
               private static func makeTexture(device: MTLDevice, size: Int, pixels: [UInt8]) -> MTLTexture {
@@ -3444,11 +3484,11 @@ jobs:
                   return tex
               }
           
-              /// 512x512 crisp imbricated cycloid fish-scale normal map + scale rim specular mask in alpha.
+              /// 512x512 delicate imbricated cycloid fish-scale normal map + subtle micro-noise.
               private static func makeFishScaleNormal(device: MTLDevice, size: Int) -> MTLTexture {
                   var height = [Float](repeating: 0, count: size * size)
-                  let cols: Float = 18.0
-                  let rows: Float = 24.0
+                  let cols: Float = 26.0
+                  let rows: Float = 32.0
           
                   for y in 0..<size {
                       for x in 0..<size {
@@ -3460,66 +3500,62 @@ jobs:
                           let fx: Float = staggeredX - floorf(staggeredX) - 0.5
                           let fy: Float = (v * rows) - rowIdx - 0.5
           
-                          let d: Float = sqrtf(fx * fx * 1.15 + fy * fy * 1.38)
-                          let dome: Float = powf(max(0.0, 1.0 - d * 1.72), 0.78)
-                          let lip: Float = ReefMath.smoothstep(0.42, 0.50, d) * (1.0 - ReefMath.smoothstep(0.50, 0.59, d))
-                          let striation: Float = sinf(atan2f(fy, fx) * 10.0) * 0.04 * dome
-                          height[y * size + x] = ReefMath.clamp(dome * 0.80 + lip * 0.25 + striation, 0.0, 1.0)
+                          let d: Float = sqrtf(fx * fx * 1.12 + fy * fy * 1.32)
+                          let dome: Float = powf(max(0.0, 1.0 - d * 1.65), 0.72)
+                          let micro: Float = fbm(u, v, basePeriod: 16, octaves: 3) * 0.14
+                          height[y * size + x] = ReefMath.clamp(dome * 0.78 + micro, 0.0, 1.0)
                       }
                   }
-                  return heightToNormalTexture(device: device, size: size, height: height, strength: 4.2)
+                  return heightToNormalTexture(device: device, size: size, height: height, strength: 2.6)
               }
           
-              /// Detailed hexagonal turtle scute / spiny lobster carapace / coral polyp normal map.
+              /// Organic porous coral polyp / carapace / turtle shell micro-bump normal map (pure FBM, zero striping).
               private static func makeCarapaceNormal(device: MTLDevice, size: Int) -> MTLTexture {
                   var height = [Float](repeating: 0, count: size * size)
                   for y in 0..<size {
                       for x in 0..<size {
-                          let u: Float = Float(x) / Float(size) * Float.pi * 2.0
-                          let v: Float = Float(y) / Float(size) * Float.pi * 2.0
-                          let hex: Float = abs(sinf(u * 4.0) * cosf(v * 4.0))
-                          let bump: Float = sinf(u * 13.0 + v * 9.0) * cosf(u * 11.0 - v * 15.0) * 0.34
-                          let grain: Float = sinf(u * 29.0 + v * 23.0) * 0.12
-                          height[y * size + x] = ReefMath.clamp(0.48 + hex * 0.36 + bump + grain, 0.0, 1.0)
+                          let u: Float = Float(x) / Float(size)
+                          let v: Float = Float(y) / Float(size)
+                          let coarse: Float = fbm(u, v, basePeriod: 6, octaves: 4)
+                          let pores: Float = fbm(u + 0.37, v + 0.19, basePeriod: 20, octaves: 3)
+                          height[y * size + x] = ReefMath.clamp(coarse * 0.68 + pores * 0.32, 0.0, 1.0)
                       }
                   }
-                  return heightToNormalTexture(device: device, size: size, height: height, strength: 4.6)
+                  return heightToNormalTexture(device: device, size: size, height: height, strength: 3.4)
               }
           
-              /// 512x512 multi-octave current-carved ocean sand ripples + fine coral-sand grit normal map.
+              /// 512x512 natural current-carved ocean floor sand ripples warped by organic FBM noise.
               private static func makeSandRippleNormal(device: MTLDevice, size: Int) -> MTLTexture {
                   var height = [Float](repeating: 0, count: size * size)
                   for y in 0..<size {
                       for x in 0..<size {
-                          let u: Float = Float(x) / Float(size) * Float.pi * 2.0
-                          let v: Float = Float(y) / Float(size) * Float.pi * 2.0
-                          let warp: Float = sinf(v * 2.0 + cosf(u * 1.0)) * 0.92 + cosf(v * 4.0 - u * 2.0) * 0.32
-                          let waveA: Float = sinf(u * 8.0 + warp) * 0.55
-                          let waveB: Float = sinf(u * 16.0 + warp * 1.4 + 0.8) * 0.18
-                          let grit: Float = sinf(u * 41.0 + v * 31.0) * cosf(u * 37.0 - v * 43.0) * 0.09
-                          height[y * size + x] = ReefMath.clamp(0.5 + waveA * 0.42 + waveB * 0.22 + grit, 0.0, 1.0)
+                          let u: Float = Float(x) / Float(size)
+                          let v: Float = Float(y) / Float(size)
+                          let warp: Float = fbm(u, v, basePeriod: 4, octaves: 3) * 1.6
+                          let ripple: Float = sinf((u * 6.0 + warp) * Float.pi * 2.0) * 0.34
+                          let grit: Float = fbm(u + 0.13, v + 0.71, basePeriod: 24, octaves: 3) * 0.24
+                          height[y * size + x] = ReefMath.clamp(0.5 + ripple + grit - 0.12, 0.0, 1.0)
                       }
                   }
-                  return heightToNormalTexture(device: device, size: size, height: height, strength: 4.5)
+                  return heightToNormalTexture(device: device, size: size, height: height, strength: 2.8)
               }
           
-              /// Craggy basalt / limestone rock fracture normal map for reefs, vents, and rusted wreck plates.
+              /// Natural organic craggy reef limestone & volcanic basalt normal map (ridged FBM, zero zebra stripes!).
               private static func makeRockFractureNormal(device: MTLDevice, size: Int) -> MTLTexture {
                   var height = [Float](repeating: 0, count: size * size)
                   for y in 0..<size {
                       for x in 0..<size {
-                          let u: Float = Float(x) / Float(size) * Float.pi * 2.0
-                          let v: Float = Float(y) / Float(size) * Float.pi * 2.0
-                          let f1: Float = abs(sinf(u * 3.0 + sinf(v * 2.0)) * cosf(v * 3.0 - cosf(u * 2.0)))
-                          let f2: Float = abs(sinf(u * 7.0 - v * 5.0)) * 0.45
-                          let f3: Float = sinf(u * 19.0 + v * 17.0) * 0.16
-                          height[y * size + x] = ReefMath.clamp(f1 * 0.55 + f2 * 0.35 + f3 + 0.15, 0.0, 1.0)
+                          let u: Float = Float(x) / Float(size)
+                          let v: Float = Float(y) / Float(size)
+                          let n1: Float = fbm(u, v, basePeriod: 5, octaves: 4)
+                          let ridge: Float = 1.0 - abs(fbm(u + 0.41, v + 0.23, basePeriod: 8, octaves: 3) * 2.0 - 1.0)
+                          let fine: Float = fbm(u + 0.73, v + 0.59, basePeriod: 24, octaves: 2)
+                          height[y * size + x] = ReefMath.clamp(n1 * 0.48 + ridge * 0.38 + fine * 0.14, 0.0, 1.0)
                       }
                   }
-                  return heightToNormalTexture(device: device, size: size, height: height, strength: 5.2)
+                  return heightToNormalTexture(device: device, size: size, height: height, strength: 3.8)
               }
           
-              /// 2x2 twill carbon-fiber weave albedo + roughness texture for the first-person speargun barrel.
               private static func makeCarbonWeave(device: MTLDevice, size: Int) -> MTLTexture {
                   var pixels = [UInt8](repeating: 255, count: size * size * 4)
                   for y in 0..<size {
@@ -3553,6 +3589,8 @@ jobs:
                           let xm = (x - 1 + size) % size
                           let xp = (x + 1) % size
                           let dx: Float = (height[y * size + xp] - height[y * size + xm]) * strength
+          DEEPREEF_EOF_16_0
+          cat << 'DEEPREEF_EOF_16_1' >> Sources/Materials/ProceduralTextures.swift
                           let dy: Float = (height[yp * size + x] - height[ym * size + x]) * strength
                           let n = simd_normalize(SIMD3<Float>(-dx, -dy, 1.0))
                           let idx = (y * size + x) * 4
@@ -3565,15 +3603,13 @@ jobs:
                   return makeTexture(device: device, size: size, pixels: pixels)
               }
           }
-          DEEPREEF_EOF_16_0
+          DEEPREEF_EOF_16_1
 
       - name: Write project sources (Part 17/34)
         run: |
           cat << 'DEEPREEF_EOF_17_0' > Sources/Shaders/DeepReefShaders.metal
           #include <metal_stdlib>
           using namespace metal;
-          
-          // MARK: - Shared CPU/GPU Structs (exact 16-byte alignment with MathTypes.swift)
           
           struct ReefVertex {
               float3 position;
@@ -3636,51 +3672,58 @@ jobs:
               float4 velocityKind;
           };
           
-          // MARK: - Voronoi Caustics with Subtle RGB Chromatic Dispersion
+          // MARK: - Sharp Voronoi F2-F1 Underwater Caustic Filaments (Matches Reference Sheet C Panel 1!)
           
           static inline float2 hash22(float2 p) {
               p = float2(dot(p, float2(127.1f, 311.7f)), dot(p, float2(269.5f, 183.3f)));
               return fract(sin(p) * 43758.5453f);
           }
           
-          static inline float voronoiLayer(float2 x, float time) {
+          static inline float voronoiFilament(float2 x, float time) {
               float2 n = floor(x);
               float2 f = fract(x);
-              float md = 8.0f;
+              float d1 = 8.0f;
+              float d2 = 8.0f;
               for (int j = -1; j <= 1; j++) {
                   for (int i = -1; i <= 1; i++) {
                       float2 g = float2(float(i), float(j));
                       float2 o = hash22(n + g);
-                      o = 0.5f + 0.46f * sin(time * 1.15f + 6.2831f * o);
+                      o = 0.5f + 0.44f * sin(time * 1.1f + 6.2831f * o);
                       float2 r = g + o - f;
-                      float d = dot(r, r);
-                      md = min(md, d);
+                      float d = length(r);
+                      if (d < d1) {
+                          d2 = d1;
+                          d1 = d;
+                      } else if (d < d2) {
+                          d2 = d;
+                      }
                   }
               }
-              return sqrt(md);
+              // Crisp bright filament along cell ridge where (d2 - d1) approaches 0
+              float edge = clamp(d2 - d1, 0.0f, 1.0f);
+              return pow(1.0f - smoothstep(0.0f, 0.24f, edge), 2.4f);
           }
           
-          static inline float dualVoronoiScalar(float2 worldXZ, float time) {
-              float2 uv1 = worldXZ * 0.26f + float2(time * 0.14f, time * 0.09f);
-              float2 uv2 = worldXZ * 0.39f - float2(time * 0.11f, -time * 0.14f);
-              float c1 = voronoiLayer(uv1, time);
-              float c2 = voronoiLayer(uv2, time * 1.28f);
-              float web = pow(clamp(min(c1, c2) * 1.38f, 0.0f, 1.0f), 3.6f);
-              return clamp(web * 2.5f, 0.0f, 2.2f);
+          static inline float dualCausticWeb(float2 worldXZ, float time) {
+              float2 uv1 = worldXZ * 0.28f + float2(time * 0.13f, time * 0.08f);
+              float2 uv2 = worldXZ * 0.42f - float2(time * 0.10f, -time * 0.12f);
+              float w1 = voronoiFilament(uv1, time);
+              float w2 = voronoiFilament(uv2, time * 1.22f);
+              return clamp(w1 * 0.72f + w2 * 0.58f + (w1 * w2) * 1.15f, 0.0f, 2.2f);
           }
           
           static inline float3 chromaticVoronoiCaustics(float2 worldXZ, float time, float3 tint) {
-              float2 disp = float2(0.055f, 0.032f);
-              float r = dualVoronoiScalar(worldXZ + disp, time);
-              float g = dualVoronoiScalar(worldXZ, time);
-              float b = dualVoronoiScalar(worldXZ - disp, time);
+              float2 disp = float2(0.035f, 0.020f);
+              float r = dualCausticWeb(worldXZ + disp, time);
+              float g = dualCausticWeb(worldXZ, time);
+              float b = dualCausticWeb(worldXZ - disp, time);
               return float3(r, g, b) * tint;
           }
           
-          // MARK: - Physically-Based Cook-Torrance GGX BRDF + Thin-Film Iridescence
+          // MARK: - Physically-Based Cook-Torrance GGX BRDF
           
           static inline float distributionGGX(float ndoth, float roughness) {
-              float a = max(roughness * roughness, 0.04f);
+              float a = max(roughness * roughness, 0.045f);
               float a2 = a * a;
               float denom = ndoth * ndoth * (a2 - 1.0f) + 1.0f;
               return a2 / max(3.14159265f * denom * denom, 0.0001f);
@@ -3719,7 +3762,7 @@ jobs:
           
               float3 spec = (D * G * F) / max(4.0f * ndotv * ndotl, 0.001f);
               float3 kD = (1.0f - F) * (1.0f - metallic);
-              return (kD * albedo / 3.14159265f + spec) * lightColor * ndotl * 2.65f;
+              return (kD * albedo / 3.14159265f + spec) * lightColor * ndotl * 2.95f;
           }
           
           static inline float3 evaluateHydrothermalLights(
@@ -3750,6 +3793,24 @@ jobs:
               return total;
           }
           
+          static inline float3 evaluateWaterSkyColor(float3 viewDir, constant FrameUniforms& u) {
+              float3 V = normalize(viewDir);
+              float3 L = normalize(u.sunDirection.xyz);
+              float up = clamp(V.y * 0.5f + 0.5f, 0.0f, 1.0f);
+          
+              float3 abyss = u.fogColor.rgb * 0.36f;
+              float3 horizon = u.fogColor.rgb * 1.05f;
+              float3 zenith = mix(u.ambientTop.rgb * 1.65f, u.causticTint.rgb * 1.10f, 0.28f);
+          
+              float3 col = mix(abyss, horizon, smoothstep(0.18f, 0.50f, up));
+              col = mix(col, zenith, smoothstep(0.50f, 0.92f, up));
+          
+              float sunDot = max(dot(V, L), 0.0f);
+              float mie = pow(sunDot, 5.0f) * 0.45f + pow(sunDot, 36.0f) * 1.15f;
+              col += u.sunColor.rgb * mie * (0.25f + 0.60f * u.sunColor.w);
+              return col;
+          }
+          
           static inline float3 applyUnderwaterFogAndAbsorption(
               float3 litColor,
               float3 worldPos,
@@ -3761,20 +3822,16 @@ jobs:
               float3 viewDir = toFrag / max(dist, 0.001f);
               float depthBelowSurface = max(14.0f - worldPos.y, 0.0f);
           
-              float3 beer = exp(-u.absorptionRGB.rgb * (dist * 0.28f + depthBelowSurface * 0.12f));
-              float3 absorbed = litColor * mix(float3(1.0f), beer, 0.72f);
+              float3 beer = exp(-u.absorptionRGB.rgb * (dist * 0.26f + depthBelowSurface * 0.11f));
+              float3 absorbed = litColor * mix(float3(1.0f), beer, 0.70f);
           
               float fogFactor = 1.0f - exp(-dist * u.fogColor.w);
-              fogFactor = clamp(fogFactor, 0.0f, 0.94f);
-          
-              float sunAlign = max(dot(viewDir, normalize(u.sunDirection.xyz)), 0.0f);
-              float mieScatter = pow(sunAlign, 5.0f) * u.sunColor.w * 0.42f;
-              float heightGrad = clamp((worldPos.y + 8.0f) / 22.0f, 0.0f, 1.0f);
-              float3 fogCol = mix(u.fogColor.rgb * 0.55f, u.fogColor.rgb * 1.38f, heightGrad) + u.causticTint.rgb * mieScatter;
+              fogFactor = clamp(fogFactor, 0.0f, 0.95f);
+              float3 fogCol = evaluateWaterSkyColor(viewDir, u);
               return mix(absorbed, fogCol, fogFactor);
           }
           
-          // MARK: - 0. Full-Screen Underwater Sky Dome & Snell's Window Backdrop
+          // MARK: - 0. Full-Screen Underwater Sky Dome (Seamless horizon blend with fog!)
           
           struct SkyVSOut {
               float4 position [[position]];
@@ -3801,33 +3858,11 @@ jobs:
               SkyVSOut in [[stage_in]],
               constant FrameUniforms& u [[buffer(0)]]
           ) {
-              float3 V = normalize(in.rayDir);
-              float3 L = normalize(u.sunDirection.xyz);
-              float time = u.sunDirection.w;
-          
-              // Smooth abyssal-to-surface vertical water gradient
-              float up = clamp(V.y * 0.5f + 0.5f, 0.0f, 1.0f);
-              float3 deepCol = u.fogColor.rgb * 0.34f;
-              float3 midCol = u.fogColor.rgb * 1.15f;
-              float3 topCol = mix(u.ambientTop.rgb * 1.35f, u.causticTint.rgb * 1.15f, 0.35f);
-              float3 bg = mix(deepCol, midCol, smoothstep(0.10f, 0.52f, up));
-              bg = mix(bg, topCol, smoothstep(0.52f, 0.94f, up));
-          
-              // Mie forward scattering solar glow & Snell's window shimmer
-              float sunDot = max(dot(V, L), 0.0f);
-              float sunHalo = pow(sunDot, 7.0f) * 0.55f + pow(sunDot, 42.0f) * 1.15f;
-              float snellShimmer = smoothstep(0.35f, 0.92f, V.y) * (0.75f + 0.25f * sin(V.x * 14.0f + time * 1.2f) * cos(V.z * 14.0f - time));
-              bg += u.sunColor.rgb * sunHalo * (0.35f + 0.65f * u.sunColor.w);
-              bg += u.causticTint.rgb * snellShimmer * 0.22f * u.sunColor.w;
-          
+              float3 bg = evaluateWaterSkyColor(in.rayDir, u);
               return float4(bg, 1.0f);
           }
-          DEEPREEF_EOF_17_0
-
-      - name: Write project sources (Part 18/34)
-        run: |
-          cat << 'DEEPREEF_EOF_18_0' >> Sources/Shaders/DeepReefShaders.metal
-          // MARK: - 1. Creature Instanced Pipeline (Biomechanical Vertex Animation + Cook-Torrance PBR + Iridescence)
+          
+          // MARK: - 1. Creature Instanced Pipeline (Biomechanical Animation + Realistic PBR + Iridescence)
           
           struct CreatureVSOut {
               float4 position [[position]];
@@ -3836,6 +3871,11 @@ jobs:
               float3 worldTangent;
               float2 uv;
               float4 animParams;
+          DEEPREEF_EOF_17_0
+
+      - name: Write project sources (Part 18/34)
+        run: |
+          cat << 'DEEPREEF_EOF_18_0' >> Sources/Shaders/DeepReefShaders.metal
               float4 colorPrimary;
               float4 colorSecondary;
               float4 colorAccent;
@@ -3900,8 +3940,8 @@ jobs:
               } else if (loco == 5) {
                   if (abs(limbGroup - 2.0f) < 0.4f) {
                       float span = abs(wingSpan);
-                      pos.y += sin(timePhase) * 0.28f * span * amp;
-                      pos.z += sin(timePhase * 2.0f) * 0.09f * span * amp;
+                      pos.y += sin(timePhase) * 0.24f * pow(span, 1.15f) * amp;
+                      pos.z += sin(timePhase * 2.0f) * 0.08f * span * amp;
                   }
               } else if (loco == 6) {
                   if (abs(limbGroup - 5.0f) < 0.4f || abs(limbGroup - 6.0f) < 0.4f) {
@@ -3968,61 +4008,67 @@ jobs:
               float time = u.sunDirection.w;
           
               bool isShellOrCarapace = (speciesID == 7 || speciesID == 14 || speciesID == 15);
-              float2 detailUV = in.uv * (isShellOrCarapace ? float2(3.5f, 3.5f) : float2(7.5f, 5.2f));
+              float2 detailUV = in.uv * (isShellOrCarapace ? float2(3.0f, 3.0f) : float2(5.5f, 4.0f));
               float4 nSample = isShellOrCarapace
                   ? carapaceNormalTex.sample(texSampler, detailUV)
                   : scaleNormalTex.sample(texSampler, detailUV);
               float3 mapN = nSample.xyz * 2.0f - 1.0f;
-              float normalStrength = (limbGroup > 8.5f) ? 0.0f : (finMask > 0.5f ? 0.28f : 0.72f);
+              float normalStrength = (limbGroup > 8.5f) ? 0.0f : (finMask > 0.5f ? 0.20f : 0.48f);
               N = normalize(N + (T * mapN.x + B * mapN.y) * normalStrength);
           
-              float dorsalFactor = smoothstep(-0.075f, 0.085f, in.localPos.y);
+              // Rich organic countershading (dark sunlit dorsal -> pearlescent mid flank -> shaded belly)
+              float dorsalFactor = smoothstep(-0.07f, 0.08f, in.localPos.y);
               float3 albedo = mix(in.colorSecondary.rgb, in.colorPrimary.rgb, dorsalFactor);
               float metallic = in.colorPrimary.w;
-              float roughness = clamp(in.colorSecondary.w * (1.12f - 0.24f * nSample.a), 0.08f, 0.92f);
+              float roughness = clamp(in.colorSecondary.w * (1.08f - 0.22f * nSample.a), 0.07f, 0.88f);
               float sss = in.colorAccent.w;
           
-              // Subtle organic fin-ray translucency & tip gradient
-              if (finMask > 0.5f && limbGroup < 8.5f) {
-                  float finRay = 0.88f + 0.14f * sin(in.uv.x * 54.0f);
-                  albedo *= finRay;
-                  roughness = min(roughness + 0.10f, 0.75f);
+              // Subtle organic gill-cover seam shading on teleost fish
+              if (speciesID <= 6 || speciesID == 8 || speciesID == 9) {
+                  float gillLine = exp(-pow((spineT - 0.23f) / 0.011f, 2.0f)) * smoothstep(-0.06f, 0.04f, in.localPos.y);
+                  albedo *= (1.0f - gillLine * 0.28f);
               }
           
-              // Species-specific high-fidelity biological markings (Reference Sheets A & B)
+              if (finMask > 0.5f && limbGroup < 8.5f) {
+                  float finRay = 0.84f + 0.16f * sin(in.uv.x * 46.0f);
+                  albedo *= finRay;
+                  roughness = min(roughness + 0.12f, 0.72f);
+              }
+          
               if (limbGroup > 8.5f) {
-                  float eyeRing = smoothstep(0.28f, 0.52f, abs(in.uv.y - 0.5f) * 2.0f);
-                  albedo = mix(float3(0.015f, 0.018f, 0.025f), float3(0.86f, 0.80f, 0.56f), eyeRing * 0.82f);
-                  metallic = 0.35f;
-                  roughness = 0.06f;
+                  // Lifelike wet glossy eye: deep black pupil + metallic gold-silver iris
+                  float eyeRing = smoothstep(0.28f, 0.50f, abs(in.uv.y - 0.5f) * 2.0f);
+                  albedo = mix(float3(0.01f, 0.012f, 0.018f), float3(0.84f, 0.78f, 0.52f), eyeRing * 0.78f);
+                  metallic = 0.40f;
+                  roughness = 0.05f;
               } else if (speciesID == 0) {
-                  float spotBand = exp(-pow((in.localPos.y - 0.035f) / 0.016f, 2.0f));
-                  float spots = smoothstep(0.58f, 0.85f, sin(spineT * 46.0f) * cos(in.localPos.y * 85.0f));
-                  albedo = mix(albedo, in.colorAccent.rgb, spotBand * spots * 0.82f);
+                  float spotBand = exp(-pow((in.localPos.y - 0.035f) / 0.015f, 2.0f));
+                  float spots = smoothstep(0.62f, 0.88f, sin(spineT * 44.0f) * cos(in.localPos.y * 82.0f));
+                  albedo = mix(albedo, in.colorAccent.rgb, spotBand * spots * 0.80f);
               } else if (speciesID == 1) {
-                  float waveStripe = sin(spineT * 56.0f + sin(in.localPos.y * 30.0f) * 2.4f);
-                  float stripeMask = smoothstep(0.20f, 0.72f, waveStripe) * smoothstep(0.008f, 0.055f, in.localPos.y);
-                  albedo = mix(albedo, in.colorAccent.rgb, stripeMask * 0.88f);
+                  float waveStripe = sin(spineT * 52.0f + sin(in.localPos.y * 26.0f) * 2.2f);
+                  float stripeMask = smoothstep(0.22f, 0.72f, waveStripe) * smoothstep(0.010f, 0.055f, in.localPos.y);
+                  albedo = mix(albedo, in.colorAccent.rgb, stripeMask * 0.86f);
               } else if (speciesID == 2) {
-                  float speck = smoothstep(0.76f, 0.93f, sin(spineT * 52.0f) * sin(in.uv.y * 48.0f));
-                  albedo = mix(albedo, in.colorAccent.rgb, speck * dorsalFactor * 0.78f);
+                  float speck = smoothstep(0.78f, 0.94f, sin(spineT * 50.0f) * sin(in.uv.y * 46.0f));
+                  albedo = mix(albedo, in.colorAccent.rgb, speck * dorsalFactor * 0.72f);
               } else if (speciesID == 3) {
-                  float latBand = exp(-pow((in.localPos.y - 0.005f) / 0.026f, 2.0f));
-                  albedo = mix(albedo, in.colorAccent.rgb, latBand * 0.92f);
-                  if (abs(limbGroup - 4.0f) < 0.4f) albedo = mix(albedo, in.colorAccent.rgb, 0.92f);
+                  float latBand = exp(-pow((in.localPos.y - 0.005f) / 0.025f, 2.0f));
+                  albedo = mix(albedo, in.colorAccent.rgb, latBand * 0.90f);
+                  if (abs(limbGroup - 4.0f) < 0.4f) albedo = mix(albedo, in.colorAccent.rgb, 0.90f);
               } else if (speciesID == 4) {
                   float flank = smoothstep(-0.08f, 0.09f, in.localPos.y);
                   albedo = mix(in.colorSecondary.rgb, in.colorPrimary.rgb, pow(flank, 1.32f));
-                  float dots = smoothstep(0.80f, 0.94f, sin(spineT * 58.0f) * cos(in.localPos.y * 68.0f));
-                  albedo = mix(albedo, in.colorAccent.rgb, dots * 0.72f);
+                  float dots = smoothstep(0.82f, 0.95f, sin(spineT * 56.0f) * cos(in.localPos.y * 64.0f));
+                  albedo = mix(albedo, in.colorAccent.rgb, dots * 0.68f);
                   if (abs(limbGroup - 4.0f) < 0.4f) {
                       albedo = mix(in.colorPrimary.rgb, in.colorSecondary.rgb, 0.52f + 0.48f * in.uv.y);
                   }
               } else if (speciesID == 5) {
-                  float goldLat = exp(-pow((in.localPos.y - 0.015f) / 0.028f, 2.0f));
-                  albedo = mix(albedo, float3(0.95f, 0.86f, 0.42f), goldLat * 0.42f);
+                  float goldLat = exp(-pow((in.localPos.y - 0.015f) / 0.026f, 2.0f));
+                  albedo = mix(albedo, float3(0.95f, 0.86f, 0.40f), goldLat * 0.40f);
                   if (abs(limbGroup - 4.0f) < 0.4f) {
-                      albedo = mix(in.colorAccent.rgb, float3(1.0f, 0.92f, 0.24f), 0.80f);
+                      albedo = mix(in.colorAccent.rgb, float3(1.0f, 0.92f, 0.24f), 0.78f);
                       metallic = 0.22f;
                   }
               } else if (speciesID == 7) {
@@ -4031,20 +4077,20 @@ jobs:
       - name: Write project sources (Part 19/34)
         run: |
           cat << 'DEEPREEF_EOF_19_0' >> Sources/Shaders/DeepReefShaders.metal
-                  float speckle = smoothstep(0.62f, 0.90f, sin(in.uv.x * 44.0f) * cos(in.uv.y * 38.0f));
-                  albedo = mix(in.colorPrimary.rgb, in.colorSecondary.rgb, speckle * 0.58f + nSample.a * 0.28f);
+                  float speckle = smoothstep(0.55f, 0.85f, nSample.a);
+                  albedo = mix(in.colorPrimary.rgb, in.colorSecondary.rgb, speckle * 0.62f);
                   if (abs(limbGroup - 5.0f) < 0.4f || abs(limbGroup - 6.0f) < 0.4f) {
-                      albedo = mix(albedo, in.colorAccent.rgb, smoothstep(0.52f, 1.0f, in.uv.x));
+                      albedo = mix(albedo, in.colorAccent.rgb, smoothstep(0.55f, 1.0f, in.uv.x));
                   }
               } else if (speciesID == 8) {
-                  albedo = mix(in.colorPrimary.rgb, in.colorSecondary.rgb, nSample.a * 0.72f);
+                  albedo = mix(in.colorPrimary.rgb * 0.82f, in.colorSecondary.rgb, nSample.a * 0.68f);
                   if (abs(limbGroup - 4.0f) < 0.4f) albedo = in.colorAccent.rgb;
               } else if (speciesID == 9) {
-                  float faceMask = smoothstep(0.34f, 0.14f, spineT);
-                  float laby = sin(in.localPos.z * 62.0f + sin(in.localPos.y * 52.0f) * 2.6f);
-                  float bars = smoothstep(0.28f, 0.76f, sin(spineT * 60.0f)) * (1.0f - faceMask);
-                  albedo = mix(albedo, in.colorAccent.rgb, faceMask * smoothstep(0.22f, 0.72f, laby) * 0.82f);
-                  albedo = mix(albedo, in.colorSecondary.rgb * 0.68f, bars * 0.40f);
+                  // Natural mottled emerald-blue Napoleon Wrasse with organic facial waves
+                  float faceMask = smoothstep(0.32f, 0.14f, spineT);
+                  float organicWave = sin(in.localPos.z * 38.0f + nSample.a * 5.2f + sin(in.localPos.y * 32.0f) * 1.8f);
+                  albedo = mix(in.colorPrimary.rgb * 0.85f, in.colorSecondary.rgb, nSample.a * 0.55f);
+                  albedo = mix(albedo, in.colorAccent.rgb, faceMask * smoothstep(0.42f, 0.82f, organicWave) * 0.58f);
               } else if (speciesID == 10) {
                   if (abs(limbGroup - 4.0f) < 0.4f && finMask > 0.5f) {
                       float tip = in.uv.y;
@@ -4054,7 +4100,7 @@ jobs:
                       albedo = mix(albedo, float3(0.015f, 0.015f, 0.02f), blackTip * 0.98f);
                   }
               } else if (speciesID == 12) {
-                  float jagged = sin(spineT * 42.0f) * 0.020f + cos(spineT * 23.0f) * 0.014f;
+                  float jagged = sin(spineT * 42.0f) * 0.018f + cos(spineT * 23.0f) * 0.012f;
                   float split = smoothstep(-0.006f, 0.006f, in.localPos.y + jagged);
                   albedo = mix(in.colorSecondary.rgb, in.colorPrimary.rgb, split);
               } else if (speciesID == 13) {
@@ -4066,47 +4112,50 @@ jobs:
                   albedo = mix(in.colorSecondary.rgb, dorsalCol, topSide);
               } else if (speciesID == 14) {
                   if (finMask < 0.5f && abs(limbGroup - 4.0f) > 0.4f) {
-                      float scute = abs(sin(in.localPos.x * 16.0f) * cos(in.localPos.z * 14.0f));
-                      float seam = smoothstep(0.08f, 0.24f, scute);
-                      albedo = mix(in.colorPrimary.rgb * 0.36f, mix(in.colorPrimary.rgb, in.colorSecondary.rgb, scute), seam);
+                      // Natural tortoiseshell olive-amber carapace with subtle organic mottled scutes
+                      float scute = abs(sin(in.localPos.x * 13.5f) * cos(in.localPos.z * 11.5f));
+                      float seam = smoothstep(0.06f, 0.20f, scute);
+                      float3 plateCol = mix(in.colorPrimary.rgb, in.colorSecondary.rgb, scute * 0.65f + nSample.a * 0.35f);
+                      albedo = mix(in.colorPrimary.rgb * 0.30f, plateCol, seam);
                   } else {
-                      albedo = mix(in.colorAccent.rgb, in.colorSecondary.rgb, 0.38f);
+                      albedo = mix(in.colorAccent.rgb * 0.82f, in.colorSecondary.rgb * 0.88f, nSample.a * 0.55f);
                   }
               } else if (speciesID == 15) {
                   if (abs(limbGroup - 4.0f) < 0.4f) {
-                      float spots = smoothstep(0.52f, 0.84f, sin(in.uv.x * 34.0f) * cos(in.uv.y * 30.0f));
-                      albedo = mix(in.colorSecondary.rgb, in.colorPrimary.rgb, spots * 0.55f);
+                      albedo = mix(in.colorSecondary.rgb, in.colorPrimary.rgb, nSample.a * 0.65f);
                   } else if (abs(limbGroup - 7.0f) < 0.4f) {
                       albedo = in.colorAccent.rgb;
                   } else {
-                      float flame = smoothstep(0.16f, 0.56f, sin(in.uv.x * 14.5f + sin(in.uv.y * 8.0f) * 1.15f));
+                      float flame = smoothstep(0.18f, 0.58f, sin(in.uv.x * 14.5f + sin(in.uv.y * 8.0f) * 1.1f));
                       float upper = smoothstep(-0.14f, 0.08f, in.localPos.y);
-                      albedo = mix(in.colorPrimary.rgb, in.colorSecondary.rgb, flame * upper * 0.90f);
+                      albedo = mix(in.colorPrimary.rgb, in.colorSecondary.rgb, flame * upper * 0.88f);
                   }
               }
           
               float ndotv = max(dot(N, V), 0.001f);
               float fresnel = pow(1.0f - ndotv, 4.0f);
           
-              // Thin-film iridescent fish scale sheen for metallic pelagic species
+              // Thin-film iridescent metallic scale shimmer
               float3 iridescence = float3(0.0f);
               if (metallic > 0.45f && limbGroup < 8.5f) {
-                  float shift = ndotv * 4.5f + nSample.a * 1.4f;
+                  float shift = ndotv * 4.2f + nSample.a * 1.4f;
                   float3 iridHue = 0.5f + 0.5f * cos(shift + float3(0.0f, 1.8f, 3.6f));
-                  iridescence = iridHue * fresnel * metallic * 0.55f;
+                  iridescence = iridHue * fresnel * metallic * 0.48f;
               }
           
-              // Cook-Torrance Direct Sun + Chromatic Voronoi Caustics + Backlit SSS + Hydrothermal Point Lights
+              // Grounded 3D shading contrast: rich shadow underside, bright sunlit top, sharp caustics & backlit SSS
               float3 direct = cookTorranceDirect(N, V, L, albedo, metallic, roughness, u.sunColor.rgb);
-              float3 caustics = chromaticVoronoiCaustics(in.worldPos.xz + in.worldPos.y * 0.18f, time, u.causticTint.rgb);
-              float causticMask = max(N.y, 0.0f) * u.absorptionRGB.w * 0.78f;
+              float3 caustics = chromaticVoronoiCaustics(in.worldPos.xz + in.worldPos.y * 0.16f, time, u.causticTint.rgb);
+              float causticMask = pow(max(N.y, 0.0f), 1.3f) * u.absorptionRGB.w * 0.85f;
           
-              float backLight = pow(clamp(dot(V, -L + N * 0.42f), 0.0f, 1.0f), 2.3f);
-              float sssBoost = sss * (0.38f + 1.05f * finMask);
+              float backLight = pow(clamp(dot(V, -L + N * 0.40f), 0.0f, 1.0f), 2.4f);
+              float sssBoost = sss * (0.35f + 1.10f * finMask);
               float3 sssColor = albedo * u.sunColor.rgb * backLight * sssBoost * 1.45f;
-              float3 rimColor = mix(u.ambientTop.rgb, u.causticTint.rgb, 0.45f) * fresnel * (0.48f + 0.70f * metallic);
+              float3 rimColor = mix(u.ambientTop.rgb, u.causticTint.rgb, 0.45f) * fresnel * (0.42f + 0.72f * metallic);
           
-              float3 ambient = mix(u.ambientBottom.rgb, u.ambientTop.rgb, N.y * 0.5f + 0.5f) * albedo * (0.82f + 0.18f * nSample.a);
+              // Deep realistic hemisphere ambient (prevents washed-out flat look!)
+              float hemi = N.y * 0.5f + 0.5f;
+              float3 ambient = mix(u.ambientBottom.rgb * 0.55f, u.ambientTop.rgb * 1.15f, hemi) * albedo * (0.62f + 0.38f * nSample.a);
               float3 ventGlow = evaluateHydrothermalLights(in.worldPos, N, V, albedo, metallic, roughness, u);
           
               float3 lit = ambient + direct + caustics * causticMask * albedo + sssColor + rimColor + iridescence + ventGlow;
@@ -4118,7 +4167,7 @@ jobs:
               return float4(finalCol, 1.0f);
           }
           
-          // MARK: - 2. Environment Shader (Seabed, Reef Rocks, Seagrass, Corals, Kelp, Shipwreck, Vents, Jellyfish)
+          // MARK: - 2. Environment Shader (Organic FBM Reef Rocks, Sand Caustics, Corals, Kelp, Shipwreck, Vents)
           
           struct EnvVSOut {
               float4 position [[position]];
@@ -4204,45 +4253,47 @@ jobs:
           
               float4 nTex;
               if (envKind == 0) {
-                  nTex = sandNormalTex.sample(texSampler, in.uv * 1.8f);
+                  nTex = sandNormalTex.sample(texSampler, in.uv * 1.5f);
               } else if (envKind == 3 || envKind == 4 || envKind == 6) {
-                  nTex = rockNormalTex.sample(texSampler, in.uv * 2.4f);
+                  nTex = rockNormalTex.sample(texSampler, in.uv * 1.8f);
               } else {
-                  nTex = carapaceNormalTex.sample(texSampler, in.uv * 2.2f);
+                  nTex = carapaceNormalTex.sample(texSampler, in.uv * 1.8f);
               }
               float3 mapN = nTex.xyz * 2.0f - 1.0f;
-              N = normalize(N + (T * mapN.x + B * mapN.y) * (envKind == 5 ? 0.15f : 0.85f));
+              N = normalize(N + (T * mapN.x + B * mapN.y) * (envKind == 5 ? 0.14f : 0.65f));
           
-              float3 albedo = in.tintAndRoughness.rgb * (0.78f + 0.36f * nTex.a);
-              float roughness = in.tintAndRoughness.w;
-              float metallic = in.materialMeta.y;
-              float sss = in.materialMeta.z;
-          
-              // Coral pale glowing growth tips & seagrass vibrant green tips
-              if (envKind == 1) {
+              // Organic cavity AO shading from FBM height in alpha
+              float ao = 0.68f + 0.42f * nTex.a;
+              float3 albedo = in.tintAndRoughness.rgb * ao;
           DEEPREEF_EOF_19_0
 
       - name: Write project sources (Part 20/34)
         run: |
           cat << 'DEEPREEF_EOF_20_0' >> Sources/Shaders/DeepReefShaders.metal
-                  albedo = mix(albedo * 0.85f, albedo * 1.32f + float3(0.08f), smoothstep(0.65f, 1.0f, in.heightFrac));
+              float roughness = in.tintAndRoughness.w;
+              float metallic = in.materialMeta.y;
+              float sss = in.materialMeta.z;
+          
+              if (envKind == 1) {
+                  albedo = mix(albedo * 0.82f, albedo * 1.35f + float3(0.06f), smoothstep(0.62f, 1.0f, in.heightFrac));
               } else if (envKind == 3) {
-                  float rust = smoothstep(0.32f, 0.72f, sin(in.worldPos.x * 1.9f) * cos(in.worldPos.y * 2.4f + in.worldPos.z * 1.5f));
+                  float rust = smoothstep(0.35f, 0.72f, nTex.a);
                   float algae = smoothstep(0.35f, 0.80f, N.y);
-                  albedo = mix(albedo, float3(0.48f, 0.21f, 0.11f), rust * 0.68f);
-                  albedo = mix(albedo, float3(0.16f, 0.34f, 0.24f), algae * 0.38f);
+                  albedo = mix(albedo, float3(0.46f, 0.20f, 0.10f), rust * 0.62f);
+                  albedo = mix(albedo, float3(0.14f, 0.32f, 0.22f), algae * 0.40f);
               }
           
               float ndotv = max(dot(N, V), 0.001f);
               float fresnel = pow(1.0f - ndotv, 3.0f);
           
               float3 caustics = chromaticVoronoiCaustics(in.worldPos.xz, time, u.causticTint.rgb);
-              float causticMask = max(N.y, 0.0f) * u.absorptionRGB.w * (envKind == 0 ? 1.48f : 0.92f);
+              float causticMask = pow(max(N.y, 0.0f), 1.2f) * u.absorptionRGB.w * (envKind == 0 ? 1.65f : 0.95f);
           
-              float3 ambient = mix(u.ambientBottom.rgb, u.ambientTop.rgb, N.y * 0.5f + 0.5f) * albedo * (0.78f + 0.22f * nTex.a);
+              float hemi = N.y * 0.5f + 0.5f;
+              float3 ambient = mix(u.ambientBottom.rgb * 0.55f, u.ambientTop.rgb * 1.05f, hemi) * albedo * 0.72f;
               float3 direct = cookTorranceDirect(N, V, L, albedo, metallic, roughness, u.sunColor.rgb);
               float backLight = pow(clamp(dot(V, -L), 0.0f, 1.0f), 2.1f);
-              float3 sssCol = albedo * u.sunColor.rgb * backLight * sss * 1.35f;
+              float3 sssCol = albedo * u.sunColor.rgb * backLight * sss * 1.45f;
               float3 ventGlow = evaluateHydrothermalLights(in.worldPos, N, V, albedo, metallic, roughness, u);
           
               float3 lit = ambient + direct + caustics * causticMask * albedo + sssCol + ventGlow;
@@ -4263,7 +4314,7 @@ jobs:
               return float4(finalCol, alpha);
           }
           
-          // MARK: - 3. Overhead Translucent Rippling Water Surface & Volumetric God Rays
+          // MARK: - 3. Overhead Rippling Water Surface (Smooth Horizon Fade!) & Volumetric God Rays
           
           struct SimpleVSOut {
               float4 position [[position]];
@@ -4297,12 +4348,17 @@ jobs:
               constant FrameUniforms& u [[buffer(0)]]
           ) {
               float t = u.sunDirection.w;
-              float3 V = normalize(u.cameraPosition.xyz - in.worldPos);
-              float3 caust = chromaticVoronoiCaustics(in.worldPos.xz * 0.85f, t * 1.18f, u.causticTint.rgb);
-              float snell = smoothstep(0.16f, 0.86f, abs(V.y));
-              float3 col = mix(u.fogColor.rgb * 1.45f, u.sunColor.rgb * 1.45f, snell) + caust * 0.65f;
-              float dist = length(in.worldPos - u.cameraPosition.xyz);
-              float alpha = clamp(0.60f * exp(-dist * 0.020f), 0.05f, 0.82f);
+              float3 toFrag = in.worldPos - u.cameraPosition.xyz;
+              float dist = length(toFrag);
+              float3 V = -toFrag / max(dist, 0.001f);
+          
+              float3 caust = chromaticVoronoiCaustics(in.worldPos.xz * 0.65f, t * 1.15f, u.causticTint.rgb);
+              float snell = smoothstep(0.18f, 0.85f, abs(V.y));
+              float3 col = mix(u.fogColor.rgb * 1.25f, u.sunColor.rgb * 1.35f, snell) + caust * 0.72f;
+          
+              // Smooth radial distance fade eliminates any hard horizon rectangle edge!
+              float horizonFade = smoothstep(56.0f, 18.0f, dist);
+              float alpha = clamp(0.62f * horizonFade, 0.0f, 0.78f);
               return float4(col, alpha);
           }
           
@@ -4333,11 +4389,11 @@ jobs:
           ) {
               float t = u.sunDirection.w;
               float3 V = normalize(u.cameraPosition.xyz - in.worldPos);
-              float edgeSoft = pow(abs(dot(normalize(in.worldNormal), V)), 1.85f);
-              float shimmer = 0.68f + 0.32f * sin(in.worldPos.x * 0.55f + t * 1.25f + in.uv.y * 5.0f);
-              float intensity = edgeSoft * in.fade * shimmer * u.sunColor.w * 0.24f;
+              float edgeSoft = pow(abs(dot(normalize(in.worldNormal), V)), 2.2f);
+              float shimmer = 0.65f + 0.35f * sin(in.worldPos.x * 0.52f + t * 1.2f + in.uv.y * 5.0f);
+              float intensity = edgeSoft * in.fade * shimmer * u.sunColor.w * 0.36f;
               float3 col = mix(u.causticTint.rgb, u.sunColor.rgb, 0.55f) * intensity;
-              return float4(col, clamp(intensity, 0.0f, 0.48f));
+              return float4(col, clamp(intensity, 0.0f, 0.55f));
           }
           
           // MARK: - 4. First-Person 3D Speargun & Flying Barbed Spear
@@ -4433,7 +4489,7 @@ jobs:
                   roughness = cSample.a;
               }
           
-              float3 ambient = mix(u.ambientBottom.rgb, u.ambientTop.rgb, N.y * 0.5f + 0.5f) * albedo * 0.92f;
+              float3 ambient = mix(u.ambientBottom.rgb, u.ambientTop.rgb, N.y * 0.5f + 0.5f) * albedo * 0.82f;
               float3 direct = cookTorranceDirect(N, V, L, albedo, metallic, roughness, u.sunColor.rgb);
               float3 vent = evaluateHydrothermalLights(in.worldPos, N, V, albedo, metallic, roughness, u);
               return float4(ambient + direct + vent, 1.0f);
@@ -4447,6 +4503,8 @@ jobs:
           };
           
           vertex LineVSOut lineVertex(
+          DEEPREEF_EOF_20_0
+          cat << 'DEEPREEF_EOF_20_1' >> Sources/Shaders/DeepReefShaders.metal
               uint vid [[vertex_id]],
               constant float4* points [[buffer(0)]],
               constant FrameUniforms& u [[buffer(1)]]
@@ -4455,8 +4513,6 @@ jobs:
               out.position = u.viewProjectionMatrix * float4(points[vid].xyz, 1.0f);
               out.color = float4(0.92f, 0.97f, 1.0f, 0.92f);
               return out;
-          DEEPREEF_EOF_20_0
-          cat << 'DEEPREEF_EOF_20_1' >> Sources/Shaders/DeepReefShaders.metal
           }
           
           fragment float4 lineFragment(LineVSOut in [[stage_in]]) {
@@ -4507,7 +4563,7 @@ jobs:
               }
           }
           
-          // MARK: - 6. HDR Post-Process (ACES Filmic + Underwater Depth Clarity + Conservation Flash)
+          // MARK: - 6. HDR Post-Process (ACES Filmic + Rich Contrast + Conservation Flash)
           
           struct PostVSOut {
               float4 position [[position]];
@@ -4540,25 +4596,23 @@ jobs:
           ) {
               float2 centered = in.uv - 0.5f;
               float r2 = dot(centered, centered);
-              float2 shift = centered * r2 * 0.007f;
+              float2 shift = centered * r2 * 0.006f;
           
               float r = hdrTex.sample(linearSampler, in.uv + shift).r;
               float g = hdrTex.sample(linearSampler, in.uv).g;
               float b = hdrTex.sample(linearSampler, in.uv - shift).b;
               float3 hdr = float3(r, g, b) * u.ambientBottom.w;
           
-              // Soft bloom-lift on bright caustics, sun halo & hydrothermal glow
               float lum = dot(hdr, float3(0.2126f, 0.7152f, 0.0722f));
               if (lum > 1.05f) {
-                  hdr += (hdr - float3(1.05f)) * 0.18f;
+                  hdr += (hdr - float3(1.05f)) * 0.20f;
               }
           
               float3 mapped = acesFilmic(hdr);
-              // Subtle Display P3 saturation boost for vibrant marine blues & corals
               float mappedLum = dot(mapped, float3(0.2126f, 0.7152f, 0.0722f));
-              mapped = clamp(mix(float3(mappedLum), mapped, 1.14f), 0.0f, 1.0f);
+              mapped = clamp(mix(float3(mappedLum), mapped, 1.12f), 0.0f, 1.0f);
           
-              float vig = 1.0f - smoothstep(0.30f, 0.94f, length(centered) * 1.15f) * 0.30f;
+              float vig = 1.0f - smoothstep(0.32f, 0.94f, length(centered) * 1.14f) * 0.34f;
               mapped *= vig;
           
               float warn = u.currentVector.w;
@@ -6510,11 +6564,12 @@ jobs:
           import CoreMotion
           import simd
           
-          /// 100Hz fused CoreMotion gyroscope aiming controller with one-tap recalibration.
+          /// Zero-gimbal-lock 100Hz CoreMotion controller supporting BOTH spatial panning and natural left/right phone tilt
+          /// in Portrait and Landscape orientations, with exponential smoothing and micro-jitter suppression.
           public final class MotionAimController {
               private let motionManager = CMMotionManager()
               private let queue = OperationQueue()
-              private var referenceAttitude: CMAttitude?
+              private var refMatrix: simd_float3x3?
               private let lock = NSLock()
               private var smoothedAngles: SIMD2<Float> = .zero
           
@@ -6530,31 +6585,62 @@ jobs:
                   queue.qualityOfService = .userInteractive
               }
           
+              private static func toSimd(_ m: CMRotationMatrix) -> simd_float3x3 {
+                  simd_float3x3(
+                      SIMD3<Float>(Float(m.m11), Float(m.m21), Float(m.m31)),
+                      SIMD3<Float>(Float(m.m12), Float(m.m22), Float(m.m32)),
+                      SIMD3<Float>(Float(m.m13), Float(m.m23), Float(m.m33))
+                  )
+              }
+          
               public func start() {
                   guard motionManager.isDeviceMotionAvailable else { return }
                   motionManager.deviceMotionUpdateInterval = 1.0 / 100.0
                   motionManager.startDeviceMotionUpdates(using: .xArbitraryZVertical, to: queue) { [weak self] motion, _ in
                       guard let self = self, let motion = motion else { return }
-                      let att = motion.attitude.copy() as! CMAttitude
-                      if self.referenceAttitude == nil {
-                          self.referenceAttitude = att.copy() as? CMAttitude
-                      }
-                      if let ref = self.referenceAttitude {
-                          att.multiply(byInverseOf: ref)
-                      }
-                      let rawYaw = ReefMath.clamp(Float(-att.yaw) * 1.15, -0.95, 0.95)
-                      let rawPitch = ReefMath.clamp(Float(att.pitch) * 1.05, -0.58, 0.58)
-                      let target = SIMD2<Float>(rawYaw, rawPitch)
+                      let curMat = Self.toSimd(motion.attitude.rotationMatrix)
           
                       self.lock.lock()
-                      self.smoothedAngles = self.smoothedAngles * 0.82 + target * 0.18
+                      if self.refMatrix == nil {
+                          self.refMatrix = curMat
+                      }
+                      let ref = self.refMatrix!
+                      self.lock.unlock()
+          
+                      // Relative rotation from calibrated reference pose into current device pose: R_rel = ref^T * cur
+                      let rel = ref.transpose * curMat
+          
+                      // Device back-camera forward axis is (0, 0, -1); device screen-up is (0, 1, 0)
+                      let relFwd = rel * SIMD3<Float>(0, 0, -1)
+                      let relUp = rel * SIMD3<Float>(0, 1, 0)
+          
+                      // 1. Spatial panning left/right & up/down (100% gimbal-lock-free in upright Portrait!)
+                      let panYaw: Float = atan2f(relFwd.x, max(-relFwd.z, 0.05))
+                      let panPitch: Float = asinf(ReefMath.clamp(relFwd.y, -0.92, 0.92))
+          
+                      // 2. Natural left/right phone tilt (steering-wheel roll) seamlessly contributes to horizontal aim
+                      let tiltRoll: Float = atan2f(relUp.x, max(relUp.y, 0.15))
+          
+                      let targetYaw: Float = ReefMath.clamp(panYaw * 1.35 + tiltRoll * 0.95, -1.25, 1.25)
+                      let targetPitch: Float = ReefMath.clamp(panPitch * 1.25, -0.68, 0.68)
+                      let target = SIMD2<Float>(targetYaw, targetPitch)
+          
+                      // Adaptive low-pass filter: crisp response on intentional movement, silky stability when holding still
+                      self.lock.lock()
+                      let delta = simd_length(target - self.smoothedAngles)
+                      let alpha: Float = delta > 0.08 ? 0.24 : 0.14
+                      self.smoothedAngles = self.smoothedAngles + (target - self.smoothedAngles) * alpha
                       self.lock.unlock()
                   }
               }
           
               public func recalibrate() {
                   lock.lock()
-                  referenceAttitude = motionManager.deviceMotion?.attitude.copy() as? CMAttitude
+                  if let m = motionManager.deviceMotion?.attitude.rotationMatrix {
+                      refMatrix = Self.toSimd(m)
+                  } else {
+                      refMatrix = nil
+                  }
                   smoothedAngles = .zero
                   lock.unlock()
               }
@@ -7438,8 +7524,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: v2.0.${{ github.run_number }}
-          name: DeepReef 3D v2.0.${{ github.run_number }}
+          tag_name: v3.0.${{ github.run_number }}
+          name: DeepReef 3D v3.0.${{ github.run_number }}
           draft: false
           prerelease: false
           files: build/DeepReef3D.ipa
