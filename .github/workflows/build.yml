@@ -2321,7 +2321,7 @@ jobs:
                   for pair in 0..<5 {
                       let pf = Float(pair) / 4.0
                       let attachZ = 0.34 - Float(pair) * 0.072
-                      let reach = pair == 0 ? 0.34 : (pair == 4 ? 0.28 : 0.36)
+                      let reach: Float = pair == 0 ? 0.34 : (pair == 4 ? 0.28 : 0.36)
                       let sweepZ = (2.0 - Float(pair)) * 0.065
                       for side in [-1.0 as Float, 1.0 as Float] {
                           // Alternating metachronal limbGroup (5.0 / 6.0) for realistic walking wave in vertex shader
@@ -2365,9 +2365,9 @@ jobs:
                           SIMD3(side * 0.062, 0.105, 0.59),
                           SIMD3(side * 0.135, 0.120, 0.72)
                       ]
-                      b.addTubeSweep(
           DEEPREEF_EOF_10_0
           cat << 'DEEPREEF_EOF_10_1' >> Sources/Geometry/HarvestableMeshes.swift
+                      b.addTubeSweep(
                           controlPoints: smallAnt,
                           segmentsPerSpan: 4, radialSegments: 6,
                           radiusAt: { t in ReefMath.mix(0.008, 0.002, t) },
